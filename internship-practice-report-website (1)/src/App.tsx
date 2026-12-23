@@ -349,7 +349,7 @@ export default function App() {
           </a>
         </div>
         <div className="site-container footer-bottom">
-          <span>Учебная практика</span>
+          <span>Производственная практика</span>
           <span>Описание · Прошивка · Картотека · Хранение</span>
         </div>
       </footer>
