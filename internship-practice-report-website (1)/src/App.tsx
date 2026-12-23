@@ -141,7 +141,14 @@ export default function App() {
 
             <div className="hero-visual" aria-label="Архивные документы">
               <div className="hero-photo-wrap">
-                <img src={heroPhoto.src} alt={heroPhoto.alt} />
+                <img
+                  src="./photos/hero.jpg"
+                  alt={heroPhoto.alt}
+                  onError={(event) => {
+                    event.currentTarget.onerror = null;
+                    event.currentTarget.src = heroPhoto.src;
+                  }}
+                />
                 <div className="hero-photo-caption">
                   <span>Бумажный архив</span>
                   <span>Опись · прошивка · хранение</span>
@@ -279,9 +286,13 @@ export default function App() {
                     aria-label={`Открыть фотографию: ${photo.title}`}
                   >
                     <img
-                      src={photo.src}
+                      src={`./photos/${String(index + 1).padStart(2, "0")}.jpg`}
                       alt={photo.alt}
                       loading={index < 2 ? "eager" : "lazy"}
+                      onError={(event) => {
+                        event.currentTarget.onerror = null;
+                        event.currentTarget.src = photo.src;
+                      }}
                     />
                     <span className="gallery-open" aria-hidden="true">
                       <ArrowIcon direction="up" />
@@ -356,3 +367,4 @@ export default function App() {
     </div>
   );
 }
+
